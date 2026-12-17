@@ -1,0 +1,127 @@
+# The changelog at the foot of the page, newest first.
+# date: the day it landed (YYYY-MM-DD); until: optional last day of a span; text: one entry, plain HTML allowed.
+# Every entry is technical, dated and true: no hostnames, keys, security mechanisms, customers, people's names
+# or absolute spend.
+
+- date: 2026-12-14
+  text: "A five-and-a-half-hour coding-agent session on Deft: 648 requests over three cards (an A6000, an A100 40GB and an L4) because two boxes were lost along the way. Each replacement was serving within about six minutes while waiting requests were held; each loss cost the one request then running. 96.5% of prompt tokens came from the prefix cache."
+
+- date: 2026-12-11
+  text: "A GPU lost just after the control plane is updated is replaced like any other lost box. A request whose wait runs out while a GPU is still loading is told when to retry, and updates hold back while a long run is declared."
+
+- date: 2026-12-10
+  text: "<b>Deft becomes the default cloud rig</b>: Qwen4-35B-A3B, five days after its trial began. Steady and Nimble stay as fallbacks, Steady for the longest sessions."
+
+- date: 2026-12-10
+  text: "New engine builds, measured before they went in: llama.cpp b13151 on Deft and Large, and a vLLM nightly on Deft's Hopper and Blackwell cards. The quantised-KV change below is now upstream, so our graft is retired."
+
+- date: 2026-12-10
+  text: "An engine that crashes no longer fails requests: they are held and resent when it is back, or told when to retry."
+
+- date: 2026-12-10
+  text: "The Hardware tab keeps every card a rig can land on, estimates marked as such, and no estimate may be faster than a measured card on the same engine."
+
+- date: 2026-12-10
+  text: "Keen, the Inkling 2 Mini trial rig, retired."
+
+- date: 2026-12-06
+  text: "Two new in-house benchmarks: long-document reading (98K to 178K tokens of real documents, 40 questions) and an hours-long soak. Qwen4-35B-A3B read level with Steady's 27B, read correctly at 500K and 1M tokens, and ran 1.4 hours on two slots without cross-talk or memory growth."
+
+- date: 2026-12-06
+  text: "We fixed a multi-request bug in a pending llama.cpp change that makes an 8-bit KV cache decode as fast as a 16-bit one, ran it on the trial rig the same day, and posted the fix upstream the next."
+
+- date: 2026-12-06
+  text: "One hard price limit on every cloud rig, €12 an hour per box; each rig's own cap is only its default. The trial rig offers every card that runs its model, 66 shapes across both clouds, and price only sets the hunt order."
+
+- date: 2026-12-05
+  text: "Qwen4-35B-A3B was released on 4 Dec. A day later a trial rig served it on both engines, llama.cpp on a 48GB card and vLLM on an H100, and on our coding and knowledge-assistant benchmarks, from 21K to 251K tokens deep, it scored level with the 27B."
+
+- date: 2026-12-04
+  text: "Model weights download in a faster mode with progress each minute; a stalled download is restarted once before the box gives up on it."
+
+- date: 2026-12-03
+  text: "A box that never reports in gets a rival after 8 minutes and is replaced at 15."
+
+- date: 2026-12-02
+  text: "Try another GPU: when a card is slow to load, let it go and hunt again while waiting requests keep waiting."
+
+- date: 2026-12-01
+  text: "The evening stop: at 19:00 UK time a started rig says it will stop at 19:15 unless someone skips it, and then stops gracefully once it has been quiet for 15 minutes. Switching to another card keeps the old GPU serving until the new one does."
+
+- date: 2026-11-30
+  text: "Live advice: one line on the console, from fixed checks over the last 30 minutes, says when switching to a better card or letting the GPU go would pay. The console is redesigned, Simple view first, with a Feedback button."
+
+- date: 2026-11-27
+  text: "Background work can run beside a person's as long as each of that person's requests keeps 40 tokens a second. A Requests tab shows everyone's request metadata for 24 hours and, only if you switch it on, the content of your own requests, held in memory for 10 minutes. A Work strip shows how busy the GPU is against its card's best."
+
+- date: 2026-11-27
+  text: "Keen, a trial rig for Inkling 2 Mini on llama.cpp."
+
+- date: 2026-11-26
+  text: "An FP8 KV cache on every vLLM card for the 27B, after testing each card shape."
+
+- date: 2026-11-25
+  text: "Requests can name their app and job, and each person's bar in the activity chart is stacked by them. The console says which figures are forecasts and which are measured, and the list price against the billed one."
+
+- date: 2026-11-23
+  text: "The engine on each card is chosen by measurement. A100 80GB and RTX PRO 6000 cards now run vLLM, which serves several people at once better there."
+
+- date: 2026-11-19
+  text: "Nimble runs vLLM with speculative decoding on H100 and H200 cards."
+
+- date: 2026-11-08
+  text: "A GPU that has crashed is no longer mistaken for a live one, and the console says what happened."
+
+- date: 2026-11-07
+  text: "On vLLM cards, requests are admitted by the GPU's live memory, so a busy rig queues work instead of refusing it."
+
+- date: 2026-11-06
+  text: "Cost efficiency in the activity charts: the cost per million tokens, and when a GPU was billed but idle."
+
+- date: 2026-11-05
+  text: "The Hardware tab adds Macs you could buy, on every rig, and the Models tab's independent scores are refreshed."
+
+- date: 2026-10-29
+  until: 2026-10-30
+  text: "People first, measured on real traffic. Background work queues rather than slow a person, and on two-card boxes requests take turns."
+
+- date: 2026-10-16
+  text: "Cloud rigs are started by a person and stop themselves after an hour without requests."
+
+- date: 2026-10-09
+  until: 2026-10-10
+  text: "Every cloud rig reads images, on every card. Steady is ready about three minutes after its H100 lands, down from about nine."
+
+- date: 2026-10-07
+  until: 2026-10-08
+  text: "One rig per model: Steady and Large join Nimble, and the card decides the engine. Activity charts and the Models tab arrive."
+
+- date: 2026-10-03
+  text: "Switch a running rig to another card."
+
+- date: 2026-09-27
+  text: "Nimble, the fast rig, chosen on our own benchmark of long tool-using tasks."
+
+- date: 2026-09-24
+  text: "Our own fleet consolidated from seven rigs to two."
+
+- date: 2026-08-18
+  text: "Speculative decoding, more than doubling the 27B's speed."
+
+- date: 2026-08-09
+  text: "Decided and enforced: no rig ever logs the content of a request or a reply."
+
+- date: 2026-08-04
+  text: "Verda, a European GPU cloud, joins Google Cloud as a second provider."
+
+- date: 2026-07-23
+  text: "Each request is traced to the person and service it came from."
+
+- date: 2026-07-01
+  text: "Spot GPUs, at a fraction of the on-demand price."
+
+- date: 2026-06-29
+  text: "The capacity hunt: when one region has no card free, the next is tried."
+
+- date: 2026-05-20
+  text: "The first rig. One H100 on Google Cloud, woken by a request and asleep when idle."

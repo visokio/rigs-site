@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-GB' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | default: site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}/">
+<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/console-simple.jpg">
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/visokio-logo.svg' | relative_url }}" alt="Visokio"><span>Rigs</span></a>
+    <nav class="links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#cloud-rigs">Cloud rigs</a>
+      <a href="#local-rigs">Local rigs</a>
+      <a href="#changelog">Changelog</a>
+      <a class="btn" href="{{ site.contact_url }}">Talk to us</a>
+    </nav>
+  </div>
+</header>
+{{ content }}
+<footer>
+  <div class="wrap">
+    Rigs is built and run by <a href="https://visokio.com/">Visokio</a>, the team behind Omniscope.
+  </div>
+</footer>
+</body>
+</html>

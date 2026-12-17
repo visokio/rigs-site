@@ -1,0 +1,222 @@
+---
+layout: default
+---
+<!-- Every claim and figure on this page is sourced in the maintainers' fact sheet. Add none without a source. -->
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Your AI. Your cloud. Your costs under control.</h1>
+    <p class="lead">Visokio Rigs run open-weight AI models where your data already lives. A cloud rig rents GPUs by the minute in your own cloud account and lets the GPU go half an hour after the last request. A local rig runs the same kind of model on a Mac. Either way, your prompts never go to a model provider's API.</p>
+    <div class="kinds">
+      <div><b>Cloud rigs</b>An OpenAI-compatible endpoint on GPUs in your Google Cloud or Verda account, fetched when a request needs one and let go when work stops. For teams, larger models and speed.</div>
+      <div><b>Local rigs</b>A Mac serving an open-weight model as its own OpenAI-compatible endpoint. No cloud and no bill, and it works offline.</div>
+    </div>
+    <div class="ctas">
+      <a class="btn" href="{{ site.contact_url }}">Talk to us</a>
+      <a class="btn ghost" href="#how-it-works">See how a cloud rig works</a>
+    </div>
+    <figure class="shot">
+      <a href="{{ '/assets/img/console-simple.jpg' | relative_url }}"><img src="{{ '/assets/img/console-simple.jpg' | relative_url }}" width="2560" height="1640" alt="A cloud rig's console: the GPU's price per hour, and the last 35 minutes of requests by person"></a>
+      <figcaption>A cloud rig's console, here Steady's. The GPU's price per hour, and the last 35 minutes of requests, coloured by person. Rendered from test data; the names are examples.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="figs">
+  <div class="wrap">
+    <div><b>€0</b><span>for a cloud rig's GPU once it is let go, 30 minutes after the last request</span></div>
+    <div><b>150 to 200</b><span>tokens a second for one conversation on Deft, our default cloud rig, on an RTX 6000 Ada 48GB or an H100</span></div>
+    <div><b>262K</b><span>tokens of context per request, on every card a cloud rig can rent</span></div>
+    <div><b>No logs</b><span>of any prompt or reply, on a log file or a disk</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="intro">
+      <h2>Built because our own data couldn't leave</h2>
+      <p>We built Rigs for ourselves. Visokio has 25 years of source code, support history, design decisions and commercial material, and we wanted AI to work on all of it. None of it could go to a model provider.</p>
+    </div>
+    <p class="quote">"We needed intelligence on private data that couldn't leave our stewardship. Not even to frontier model providers."<span>Steve Spencer, CTO, Visokio</span></p>
+    <div class="intro">
+      <p>The model providers' terms say they won't train on your data. We'd rather not have to believe them. A cloud account we rent is different: our own software runs there, under our own keys, and we decide what is kept and what is deleted. So the models run there, on GPUs that exist only while someone is working, or on a Mac on someone's desk.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="tag">An AI service</span><h3>Cheap, but your data goes to them</h3><p>Pay per token and nothing when idle. Your prompts, documents and code are processed by a third party, under its terms.</p></div>
+      <div class="card"><span class="tag">A GPU left on</span><h3>Private, but you pay around the clock</h3><p>One H100 on demand costs about €2,600 a month at list price, through nights, weekends and holidays. One card, one provider, one region.</p></div>
+      <div class="card us"><span class="tag">A cloud rig</span><h3>Private, and paid for by the minute</h3><p>In your own cloud account. A GPU exists only while someone is using it, on the best card for the job that is free at that moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What we use it for</h2>
+    <p class="intro">Every day at Visokio, on work that can't go anywhere else:</p>
+    <div class="grid two">
+      <div class="card"><h3>Ask the company's history</h3><p>Our knowledge agent, Freddie, answers from 25 years of tickets, issues, Slack, documentation and changelogs: what was decided about a bug, why a design went the way it did, whether we've seen a connectivity problem before.</p></div>
+      <div class="card"><h3>Code on what must stay private</h3><p>AI coding agents work in the closed parts of our codebase on our cloud rigs, while frontier models handle the everyday flow. Any tool that takes an OpenAI-compatible address works.</p></div>
+      <div class="card"><h3>Bulk work in the background</h3><p>Large document sets processed unattended at spot prices. Background work waits behind people, so nobody at a keyboard is slowed down by a batch job.</p></div>
+      <div class="card"><h3>Read images and screenshots</h3><p>Every model on our cloud rigs reads images as well as text: screenshots, scanned pages, charts. It costs nothing extra and needs no other service.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="wrap">
+    <h2>How a cloud rig works</h2>
+    <p class="intro">Your tools see an ordinary OpenAI-compatible endpoint. Behind it, a small control plane fetches a GPU when a request needs one and lets it go when the work stops.</p>
+    <div class="steps">
+      <div><b>START</b><p>Someone presses Start on the rig's console. From then on, a request that finds no GPU fetches one.</p></div>
+      <div><b>HUNT</b><p>The rig looks across Google Cloud and Verda, region by region, for the best card free right now: cheapest per session, per token or per hour, or fastest, under a cost cap you set.</p></div>
+      <div><b>SERVE</b><p>The box boots, loads the model and answers on the OpenAI API. Requests wait for it, up to a limit.</p></div>
+      <div><b>LET GO</b><p>Thirty quiet minutes after the last request, the GPU is let go and the box deleted. After an hour without requests, the rig stops itself.</p></div>
+    </div>
+    <figure class="shot">
+      <a href="{{ '/assets/img/console-hunt.jpg' | relative_url }}"><img src="{{ '/assets/img/console-hunt.jpg' | relative_url }}" width="2880" height="1800" loading="lazy" alt="The hunt order: every card the rig could rent, with its price per hour, per million tokens and per session, its speed, how many conversations it holds and how soon it can be ready"></a>
+      <figcaption>The hunt order: every card a rig could rent, ranked by what a working session costs on it, with its speed, how many conversations it can hold at once and how soon it would be ready. Steady's October prices, from test data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What a cloud rig does for you</h2>
+    <div class="grid">
+      <div class="card"><h3>The card chosen for the job</h3><p>Each rig ranks every card it could rent, across providers and regions, on live prices. On each card it runs whichever engine we measured fastest there.</p></div>
+      <div class="card"><h3>Spot prices, with recovery</h3><p>Cloud rigs use discounted spot GPUs. When a provider takes one back, a replacement is found while waiting requests are held: two to six minutes in our tests. A request already running on the lost box fails and has to be resent.</p></div>
+      <div class="card"><h3>People first</h3><p>Interactive requests go ahead of background work, and a batch may share the GPU only while each person still gets 40 tokens a second.</p></div>
+      <div class="card"><h3>Advice on the bill</h3><p>One line on the console says when switching to a better card, or letting the GPU go, would pay. At 19:00 UK time a started cloud rig says it will stop for the evening unless someone skips it.</p></div>
+      <div class="card"><h3>Switch cards while it runs</h3><p>Move a running rig to a faster or a cheaper card. The old GPU keeps answering until the new one serves, and conversations carry on.</p></div>
+      <div class="card"><h3>Costs you can see</h3><p>The price per hour, what the current GPU has cost so far and the cost per million tokens as it happens, next to who is using it and for which app and job.</p></div>
+      <div class="card"><h3>Who asked, for whom</h3><p>The console shows which person and which app each request came from, even when an app asks on someone's behalf, and anyone can cancel their own requests.</p></div>
+      <div class="card"><h3>Long context everywhere</h3><p>262K tokens per request on every card a rig can use, so long documents and long coding sessions fit.</p></div>
+      <div class="card"><h3>Comparisons on the same tests</h3><p>Each console scores our models against the newest frontier models on the same independent tests, and shows how they would run on hardware you might buy, Macs included.</p></div>
+    </div>
+    <figure class="shot" style="margin-top:40px">
+      <a href="{{ '/assets/img/console-advanced.jpg' | relative_url }}"><img src="{{ '/assets/img/console-advanced.jpg' | relative_url }}" width="2880" height="1800" loading="lazy" alt="The Advanced view of the console: the GPU's countdown, a 35-minute chart of requests by person with the cost per million tokens drawn over it, and a timeline of the GPU's life"></a>
+      <figcaption>The Advanced view: keep or let go of the GPU, the last 35 minutes by person with the cost per million tokens drawn over them, and the GPU's timeline, a spot loss included. Test data; the names are examples.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="cloud-rigs">
+  <div class="wrap">
+    <h2>The cloud rigs we run</h2>
+    <p class="intro">Four open-weight models, each chosen on our own benchmarks. A cloud rig is a model; which card it rents, and which engine runs there, follow from that.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Cloud rig</th><th>Model</th><th>What it's for</th></tr>
+        <tr><td class="n">Deft<small>the default</small></td><td>Qwen4 35B, 3B active</td><td>Everything: coding, our knowledge agent, other agents and batch work. On our coding and knowledge benchmarks it scores level with the 27B, and one conversation runs at about 150 to 200 tokens a second on an RTX 6000 Ada 48GB or an H100. Cards from a Verda A6000 at about €0.31 an hour on spot.</td></tr>
+        <tr><td class="n">Steady</td><td>Qwen3.8 27B</td><td>The fallback with the longest record deep in long sessions that compact and carry on. About 155 tokens a second on one H100.</td></tr>
+        <tr><td class="n">Large</td><td>Qwen3.8 Flash Next, 180B, 6B active</td><td>Long, multi-step agentic work that the smaller models give up on. Started only by a person, and stops 15 minutes after its last request.</td></tr>
+        <tr><td class="n">Nimble</td><td>Qwen3.6 35B, 3B active</td><td>The older fast fallback. Deft now does its job better at the same price.</td></tr>
+      </table>
+    </div>
+    <figure class="shot">
+      <a href="{{ '/assets/img/console-models.jpg' | relative_url }}"><img src="{{ '/assets/img/console-models.jpg' | relative_url }}" width="2880" height="2000" loading="lazy" alt="The Models tab: the models on our cloud rigs, candidates for a rig and the newest frontier models, scored on the same independent tests"></a>
+      <figcaption>The Models tab: our models, the candidates and the newest frontier models on the same independent scores, kept current. Italic scores are our estimates where none is published.</figcaption>
+    </figure>
+    <div class="honest">
+      <p><b>Where the frontier still wins.</b> Open models do very well at finding knowledge, following instructions and working through text. They have less world knowledge than the largest frontier models, and they find the hardest code harder. We use frontier models for the day-to-day flow, and our cloud and local rigs for the data that mustn't leave.</p>
+    </div>
+  </div>
+</section>
+
+<section id="local-rigs" class="alt">
+  <div class="wrap">
+    <h2>Local rigs: the same idea on a Mac</h2>
+    <div class="two-col">
+      <div>
+        <p>A local rig is a Mac with Apple silicon running an open-weight model as its own OpenAI-compatible endpoint. Ask for a model by name and it loads the right engine, MLX or llama.cpp, and swaps when you ask for another. For llama.cpp models it speaks Anthropic's Messages API too, so Claude Code can work on the Mac's own model.</p>
+        <p>On a MacBook Pro with an M2 Max and 32 GB, Deft's model in a 3-bit build writes about 55 tokens a second and reads about 530, with 131K tokens of context.</p>
+      </div>
+      <div>
+        <ul class="checks">
+          <li><b>Use a local rig</b> offline, on a plane, or for the most private work: nothing leaves the machine and nothing is billed.</li>
+          <li><b>Use a cloud rig</b> for larger models, far more speed, and a team sharing one endpoint at once.</li>
+          <li>The Mac's memory is the ceiling: it sets which models fit and how much context they get.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="shot" style="margin-top:34px">
+      <a href="{{ '/assets/img/console-hardware.jpg' | relative_url }}"><img src="{{ '/assets/img/console-hardware.jpg' | relative_url }}" width="2880" height="2000" loading="lazy" alt="The Hardware tab: the same 27B model on each GPU a cloud rig can rent and on Macs you could buy, with speeds, parallel requests and prices"></a>
+      <figcaption>Every cloud rig's Hardware tab sets the cards it rents beside Macs you could buy, for the same model (here the 27B). Italic figures are estimates; the rest are measured.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two-col">
+    <div>
+      <h2>Where your data goes</h2>
+      <ul class="checks">
+        <li><b>In your own cloud account.</b> A cloud rig's GPUs, keys and bill are yours. Today that means Google Cloud and Verda, a European GPU cloud; our cloud rigs use its data centres in Finland.</li>
+        <li><b>Never logged.</b> No prompt or reply is written to a log or a disk. We record who asked, when and how many tokens, never what was said.</li>
+        <li><b>One exception, yours to switch on.</b> On the console you can choose to see your own last 10 minutes of requests, held in memory only, never anyone else's.</li>
+        <li><b>Nothing kept on the GPU.</b> Content lives only in the box's memory while it runs. The box is deleted after use, and the next one starts from nothing.</li>
+        <li><b>Encrypted on every hop</b> between your tools and the GPU.</li>
+        <li><b>Only the providers you approve.</b> A cloud rig hunts only where you've allowed it to.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What we offer</h2>
+      <p>We set up cloud rigs in your own cloud account and look after them with you:</p>
+      <ul class="checks">
+        <li><b>Set-up</b> in your Google Cloud or Verda account, with your keys and your approved regions.</li>
+        <li><b>Choosing models and cards:</b> the models and cards for your workload, chosen by measurement on your kind of work.</li>
+        <li><b>Support and updates</b> as better open models arrive, measured before they replace what you run.</li>
+      </ul>
+      <div class="honest">
+        <p><b>Where it stands.</b> Cloud rigs run our own team's AI work every day, and local rigs run on our own Macs. Visokio Rigs hasn't yet been installed in another company's account, so the first set-ups will be built with the teams that ask for them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is it end-to-end encrypted?</summary>
+      <p>Every hop is encrypted, but strictly it isn't end to end: on a cloud rig, content is decrypted inside the cloud's own front end, in our proxy's memory and in the GPU box's memory, which a cloud provider could in principle read. We trust Google and Verda as infrastructure providers, as most companies already do for the rest of their systems. A local rig never leaves the Mac.</p>
+    </details>
+    <details><summary>What does a cloud rig cost to run?</summary>
+      <p>You pay your cloud provider by the minute for the GPU while it runs, and nothing while it doesn't. As examples of today's spot prices: an A6000 from about €0.31 an hour, an RTX PRO 6000 from under €1, an H100 from about €1 to €1.50. The console shows the live figures for every card.</p>
+    </details>
+    <details><summary>Is it as good as ChatGPT or Claude?</summary>
+      <p>Not at everything. On the hardest coding and on world knowledge, the largest frontier models are ahead, and each console shows by how much on independent tests. For retrieval, instructions and processing text, open models do very well, and your data never leaves your account.</p>
+    </details>
+    <details><summary>Can it run on our own servers?</summary>
+      <p>Cloud rigs rent GPUs in Google Cloud and Verda, which suits bursty use: there is no hardware to house, secure or maintain, and no GPU to pay for once it is let go. Local rigs run on our own Macs today; what we set up for customers is cloud rigs. Each cloud rig's Hardware tab shows how the same models would run on hardware you might buy.</p>
+    </details>
+  </div>
+</section>
+
+<div class="end">
+  <div class="wrap">
+    <h2>Talk to us</h2>
+    <p>If your data can't go to a model provider, but you'd like AI working on it, we'd like to hear what you have in mind.</p>
+    <p class="ctas" style="margin:24px 0 0"><a class="btn" href="{{ site.contact_url }}">Talk to us</a></p>
+  </div>
+</div>
+
+<section id="changelog">
+  <div class="wrap">
+    <h2>Changelog</h2>
+    <p class="log-lead">What changed on our cloud rigs, newest first. Between May and October, the same H100 came to serve the 27B about twice as fast, and its cost per million tokens fell to about a sixth.</p>
+    <div class="log">
+    {%- assign months = site.data.changelog | group_by_exp: "e", "e.date | date: '%B %Y'" -%}
+    {%- for m in months %}
+      <h3>{{ m.name }}</h3>
+      <ul>
+      {%- for e in m.items %}
+        <li><time datetime="{{ e.date | date: '%Y-%m-%d' }}">{{ e.date | date: '%-d %b' }}{% if e.until %} to {{ e.until | date: '%-d %b' }}{% endif %}</time> <span>{{ e.text }}</span></li>
+      {%- endfor %}
+      </ul>
+    {%- endfor %}
+    </div>
+  </div>
+</section>
+
+</main>

@@ -1,0 +1,12 @@
+# Visokio Rigs: a one-page site, built by GitHub Pages' own Jekyll (no plugins).
+title: "Visokio Rigs: cloud rigs and local rigs for open-weight AI models"
+description: "Open-weight AI models on GPUs rented by the minute in your own cloud account, or on a Mac. Your prompts never go to a model provider's API."
+url: "https://visokio.github.io"
+baseurl: "/rigs"
+lang: en-GB
+contact_url: "https://visokio.com/contact-us/"
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
